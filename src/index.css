@@ -1,0 +1,166 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #070b14;
+    color: #f4ece0;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Futuriste Néo-Pharaonique HUD & Glassmorphism */
+.kemet-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 21, 38, 0.90) 0%,
+    rgba(7, 11, 20, 0.94) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(230, 184, 92, 0.24);
+  box-shadow: 0 24px 60px rgba(2, 5, 12, 0.78),
+    inset 0 1px 0 rgba(246, 220, 157, 0.12);
+}
+
+.kemet-card {
+  background: linear-gradient(
+    160deg,
+    rgba(20, 32, 56, 0.72) 0%,
+    rgba(10, 17, 32, 0.85) 100%
+  );
+  border: 1px solid rgba(230, 184, 92, 0.18);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kemet-card:hover {
+  border-color: rgba(230, 184, 92, 0.45);
+}
+
+.kemet-pill {
+  background: rgba(13, 21, 38, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(230, 184, 92, 0.28);
+}
+
+/* Motif géométrique égyptien discret en filigrane */
+.kemet-pattern-bg {
+  background-image: radial-gradient(
+      circle at 18% 12%,
+      rgba(230, 184, 92, 0.08) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 82% 88%,
+      rgba(25, 198, 188, 0.08) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      to right,
+      rgba(230, 184, 92, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(230, 184, 92, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(230, 184, 92, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+/* Scrollbar fine dorée */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 11, 20, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 184, 92, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 184, 92, 0.65);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+/* Marqueurs pictogrammes & popups sombres/dorées pour l'onglet Maps */
+.kemet-map-divicon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.kemet-leaflet-popup .leaflet-popup-content-wrapper {
+  background: rgba(10, 16, 30, 0.96);
+  color: #f4ece0;
+  border: 1px solid rgba(230, 184, 92, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(2, 5, 12, 0.85);
+  padding: 0;
+  overflow: hidden;
+}
+
+.kemet-leaflet-popup .leaflet-popup-tip {
+  background: rgba(10, 16, 30, 0.96);
+  border: 1px solid rgba(230, 184, 92, 0.35);
+}
+
+.kemet-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  min-width: 260px;
+}
+
+.kemet-leaflet-popup .leaflet-popup-close-button {
+  color: #f4ece0 !important;
+  background: rgba(7, 11, 20, 0.75) !important;
+  border-radius: 9999px;
+  width: 24px !important;
+  height: 24px !important;
+  top: 8px !important;
+  right: 8px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
